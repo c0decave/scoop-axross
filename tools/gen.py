@@ -11,16 +11,16 @@ APPS = [
     ("axross-markdown", "0.17.5", "axross-markdown-$version-windows-x64.exe", "axross-markdown.exe", "Apache-2.0,GPL-3.0-only",
      "A Markdown viewer with an outline and themes - shown, never run", "AXROSS_MARKDOWN_NO_UPDATE_CHECK",
      "89a1b5bf496d16b24997a7e5731bcb690e6de8e9ee2cc3e5ead6a898380a6e27"),
-    ("axross-amp", "0.17.4", "axross-amp-$version-windows-x64.exe", "axross-amp.exe", "Apache-2.0",
+    ("axross-amp", "0.17.5", "axross-amp-$version-windows-x64.exe", "axross-amp.exe", "Apache-2.0",
      "Music player with gapless playback, equalizer, visualizations and internet radio", "AXROSS_AMP_NO_UPDATE_CHECK",
-     "200edacb90ab38ff4739ea7592713e704724768a158fc37c033d22a8a8e920f0"),
-    ("axross-files-matrix", "0.2.1", "axross-files-matrix-$version-windows-x64.exe", "axross-files-matrix.exe", "Apache-2.0",
+     "6c3e67c578249709616ffde7153ea3040aad5ce3fd80cb61208a2410c63ec068"),
+    ("axross-files-matrix", "0.2.2", "axross-files-matrix-$version-windows-x64.exe", "axross-files-matrix.exe", "Apache-2.0",
      "Your files as a 3D city you fly through, Matrix style, with real file access", "AXROSS_FILES_MATRIX_NO_UPDATE_CHECK",
-     "2b3329218b29f949d4a664a7358f70c8531b8779509240f83a55b12a0da02e36"),
-    ("axross-android-buddy", "0.2.2", "axross-android-buddy-$version-windows-x64.zip",
+     "4542eb85e9456aae9dd7465af8c231f357d093b68d895798af2d4f415e810e96"),
+    ("axross-android-buddy", "0.3.0", "axross-android-buddy-$version-windows-x64.zip",
      "axross-android-buddy-$version-windows-x64", "Apache-2.0",
      "Full control of an Android phone from the desktop over USB or Wi-Fi debugging", None,
-     "4d10b214e7166b2178d54ddcd63cb51db3bc9fb1f50365f0a26120f5bbc141ec"),
+     "4d68bcbefcbe6ef58e97b0e79316a5148a72de137393817215a4f01235692881"),
 ]
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for name, ver, file, exe, lic, desc, env, sha in APPS:
