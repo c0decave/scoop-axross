@@ -17,6 +17,14 @@ APPS = [
     ("axross-files-matrix", "0.2.2", "axross-files-matrix-$version-windows-x64.exe", "axross-files-matrix.exe", "Apache-2.0",
      "Your files as a 3D city you fly through, Matrix style, with real file access", "AXROSS_FILES_MATRIX_NO_UPDATE_CHECK",
      "4542eb85e9456aae9dd7465af8c231f357d093b68d895798af2d4f415e810e96"),
+    ("axross-notepad", "0.1.0", "axross-notepad-$version-windows-x64.exe", "axross-notepad.exe", "Apache-2.0",
+     "Text editor with tabs, syntax highlighting and huge files", "AXROSS_NOTEPAD_NO_UPDATE_CHECK",
+     "7c1361e04035ea914aa7a5f01398c8d345cb1614d5e5ebb1fe5c099cd11fa94b"),
+    ("axross-printer", "0.1.0", "axross-printer-$version-windows-x64.zip",
+     "axross-printer-$version-windows-x64", "Apache-2.0",
+     "Print directly to network and USB printers, without the Windows spooler (not yet tested on a real printer)",
+     "AXROSS_PRINTER_NO_UPDATE_CHECK",
+     "9852b9be24e8c538de24ea127178a9c960e24569e3fda20869ab5b9cd419d9d6"),
     ("axross-android-buddy", "0.3.0", "axross-android-buddy-$version-windows-x64.zip",
      "axross-android-buddy-$version-windows-x64", "Apache-2.0",
      "Full control of an Android phone from the desktop over USB or Wi-Fi debugging", None,
@@ -34,13 +42,14 @@ for name, ver, file, exe, lic, desc, env, sha in APPS:
         return d
     m = {"version": ver, "description": desc, "homepage": f"{GH}/{name}",
          "license": {"identifier": lic, "url": f"{GH}/{name}/blob/v{ver}/LICENSE"}}
-    if name in ("axross-amp", "axross-files-matrix"):
+    if name in ("axross-amp", "axross-files-matrix", "axross-notepad", "axross-printer"):
         m["suggest"] = {"vcredist": "extras/vcredist2022"}
     a = arch(ver); a["hash"] = sha
     m["architecture"] = {"64bit": a}
-    exe_name = "axross-android-buddy.exe" if zipped else exe
-    m["bin"] = exe_name
-    m["shortcuts"] = [[exe_name, name]]
+    # a zip: the programs inside it (axross-printer has two: the command line and the window)
+    programs = [f"{name}.exe"] + (["axross-printer-gui.exe"] if name == "axross-printer" else [])
+    m["bin"] = exe if not zipped else (programs if len(programs) > 1 else programs[0])
+    m["shortcuts"] = [[exe if not zipped else programs[-1], name]]
     if env: m["env_set"] = {env: "1"}
     m["checkver"] = {"github": f"{GH}/{name}"}
     au = {"url": f"{base}/{file}" + ("" if zipped else f"#/{exe}"), "hash": {"url": "$baseurl/SHA256SUMS"}}
