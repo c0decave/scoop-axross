@@ -12,5 +12,5 @@ scoop update *                         # updates come from this bucket
 ```
 
 axross-amp, axross-files-matrix, axross-notepad and axross-printer need the Microsoft Visual C++ runtime (`scoop install extras/vcredist2022`
-if it is missing). The manifests switch the programs' own update check off (`*_NO_UPDATE_CHECK=1`): Scoop
-updates them. New versions: `tools/gen.py` (after checking the release's signed sums) or Scoop's `checkver`/`autoupdate`.
+if it is missing). The manifests switch the programs' own update check off (`*_NO_UPDATE_CHECK=1`; axross-notepad
+and axross-printer recognise a Scoop install themselves): Scoop updates them. New versions: `tools/gen.py` (after checking the release's signed sums) or Scoop's `checkver`/`autoupdate`.
