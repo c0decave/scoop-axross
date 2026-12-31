@@ -5,9 +5,9 @@ import json, os
 GH = "https://github.com/c0decave"
 APPS = [
     # name, version, release file (64-bit), installed exe name or nested path, licence, description, env to switch the self-update off, sha256
-    ("axross", "0.15.189", "axross-full-windows-x64.exe", "axross.exe", "Apache-2.0,GPL-3.0-only",
+    ("axross", "0.15.191", "axross-full-windows-x64.exe", "axross.exe", "Apache-2.0,GPL-3.0-only",
      "A multi-protocol file manager with a scripting surface and MCP server", "AXROSS_NO_UPDATE_CHECK",
-     "ef00d7cbb584494ec0cc05256305f7ceb29a3b90f55ac9b6a057c9013a8ad93f"),
+     "1f8a3b001aa1774ecfefdde76cf55469a3f54a4b04664e698a5bd70e609f24db"),
     ("axross-markdown", "0.17.5", "axross-markdown-$version-windows-x64.exe", "axross-markdown.exe", "Apache-2.0,GPL-3.0-only",
      "A Markdown viewer with an outline and themes - shown, never run", "AXROSS_MARKDOWN_NO_UPDATE_CHECK",
      "89a1b5bf496d16b24997a7e5731bcb690e6de8e9ee2cc3e5ead6a898380a6e27"),
